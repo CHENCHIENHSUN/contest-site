@@ -10,7 +10,7 @@
 <script>
 /* 自動換成最新版：瀏覽器可能暫存舊頁面約 10 分鐘，這裡比對 version.txt，不同就載入新版。 */
 (function () {
-  var V = '20261231070914', q = new URLSearchParams(location.search);
+  var V = '20261231071428', q = new URLSearchParams(location.search);
   if (window.claude || !/^http/.test(location.protocol)) return;
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : V; }).then(function (t) {
     t = t.trim();
@@ -19,7 +19,7 @@
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;800&family=Noto+Serif+TC:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261231070914">
+<link rel="stylesheet" href="css/style.css?v=20261231071428">
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
@@ -32,9 +32,9 @@
     <p class="sub">那些熬過的夜，終會發光</p>
     <p class="lead"><b>規定投件</b>共 13 項：6 項重要國際競賽，加上全部 7 項國內競賽（含重要的全國實務專題）。<b>自由投件</b>共 10 項，作品適合就投。每項都以<b>系內提交日</b>為準，比官方截止提早，照著這頁一項一項完成。</p>
     <div class="btns"><a class="btn red" href="#due">看系內提交日 →</a><a class="btn" href="#desk">報名工作台</a><a class="btn" href="#budget">經費試算</a><a class="btn" href="#must">重要 7 項</a><a class="btn" href="#how">報名流程</a><a class="btn" href="#plan">週次計畫</a></div>
-    <div class="count" id="count"></div>
+    <div class="foot-c"><div class="count" id="count"></div><div class="seal" id="seal" aria-hidden="true"></div></div>
   </div>
-  <div class="tilt"><div class="awards" id="wall" aria-label="7 項重要競賽"></div><div class="seal" id="seal" aria-hidden="true"></div></div>
+  <div class="tilt"><div class="awards" id="wall" aria-label="7 項重要競賽"></div></div>
 </div></section>
 <section class="logos" aria-label="全部競賽"><h2>23 個舞台：規定要投的，和自由選投的</h2><div id="logos"></div></section>
 <div class="record"><div class="record-in" id="record"></div></div>
@@ -132,8 +132,8 @@
 </main>
 <footer id="bottom"></footer>
 <dialog id="copyBox"><p><b>請手動複製</b></p><textarea readonly></textarea><form method="dialog"><button class="btn sm">關閉</button></form></dialog>
-<script src="js/config.js?v=20261231070914"></script>
-<script src="js/contests.js?v=20261231070914"></script>
-<script src="js/app.js?v=20261231070914"></script>
+<script src="js/config.js?v=20261231071428"></script>
+<script src="js/contests.js?v=20261231071428"></script>
+<script src="js/app.js?v=20261231071428"></script>
 </body>
 </html>

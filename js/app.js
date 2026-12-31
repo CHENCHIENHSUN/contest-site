@@ -34,7 +34,7 @@ const price = (c, e) => e.fee == null ? '' : e.fee ? SYM[c.cur] + e.fee : '免�
 const color = c => c.home ? 'var(--blue)' : 'var(--ink)';
 const badge = c => c.tag === 'must' ? '<em class="badge must">必投</em>' : c.tag === 'key' ? '<em class="badge key">重要</em>' : c.home ? '<em class="badge dom">國內</em>' : '<em class="badge">加碼</em>';
 const kz = e => `<span class="kz k-${e.k}">${KIND[e.k]}</span>`;
-const logoOf = c => `<span class="lg${c.logo ? '' : ' txt'}" style="--bg:${c.logo ? c.logoBg : c.hue}">${c.logo ? `<img src="img/${c.logo}" alt="${esc(c.zh)} logo" loading="lazy">` : `<b>${c.mark || c.short}</b>`}</span>`;
+const logoOf = c => `<span class="lg${c.logo ? '' : ' txt'}" style="--bg:${c.logo ? c.logoBg : c.hue};--s:${Math.sqrt(c.ar || 1).toFixed(2)}">${c.logo ? `<img src="img/${c.logo}" alt="${esc(c.zh)} logo" loading="lazy">` : `<b>${c.mark || c.short}</b>`}</span>`;
 const RULE = ['規定投件', '自由投件']; // 兩類的名稱，要改叫法改這裡
 const kind = c => c.rule ? 'must-in' : 'free-in';
 const rule = c => `<em class="rt ${kind(c)}">${RULE[c.rule ? 0 : 1]}</em>`;
@@ -66,7 +66,7 @@ $('.menu').onclick = e => e.target.setAttribute('aria-expanded', $('#top').class
 $('#top nav').onclick = () => { $('#top').classList.remove('open'); $('.menu').setAttribute('aria-expanded', false); };
 $('#checked').textContent = S.checked;
 $('#schoolEn').textContent = S.schoolEn || '先到學校官網查正式寫法，全組統一';
-$('#wall').innerHTML = TOP.map(c => `<a class="aw${left(c.goal) < 0 ? ' past' : ''}" href="#c-${c.k}">${logoOf(c)}<span class="aw-n">${pad(c.no)}${tick(c)}</span>${c.logo ? `<b>${c.mark}</b>` : ''}<small>${c.loc}</small><span class="aw-d"><i>系內提交</i>${md(c.goal)}<em>剩 ${Math.max(0, left(c.goal))} 天</em></span></a>`).join('');
+$('#wall').innerHTML = TOP.map(c => `<a class="aw${left(c.goal) < 0 ? ' past' : ''}" href="#c-${c.k}"><span class="aw-n ${kind(c)}"><b>${RULE[c.rule ? 0 : 1]}</b><i>剩 ${Math.max(0, left(c.goal))} 天</i></span>${logoOf(c)}<span class="aw-f"><span><b>${c.mark}</b><small>${c.loc}</small></span><span class="aw-d"><i>系內提交</i>${md(c.goal)}</span></span></a>`).join('');
 $('#seal').innerHTML = `<svg viewBox="0 0 132 132"><path id="ring" fill="none" d="M66 66m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/><circle cx="66" cy="66" r="62"/><circle cx="66" cy="66" r="41"/><text textLength="322"><textPath href="#ring">${esc(S.badge)}</textPath></text></svg><b>${esc(S.logo[0])}<i>${esc(S.logo[1])}</i></b>`;
 const DUES = [...LIST].sort(byGoal), next = DUES.find(c => left(c.goal) >= 0);
 $('#count').innerHTML = `<div><b>${TOP.length}</b>項重要競賽</div>` + (next ? `<div><b>${left(next.goal)}</b>天後：${next.short} 系內提交（${md(next.goal)}）</div>` : '');
