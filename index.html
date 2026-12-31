@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>國內外競賽｜競賽課程網站</title>
+<meta name="claude:search" content="畢業製作學生用的設計競賽報名網站，列出國內外 23 項競賽，依系內提交日排序。可以查提交日、照步驟報名、勾準備清單、試算報名費，並看時程圖與週次計畫。黑底封面配襯線大標、紅色與金色點綴。">
+<meta name="description" content="國內外設計競賽的截止日、報名流程、經費試算、時程圖、週次計畫與寄件紀錄。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23A8262C'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' fill='white' text-anchor='middle'%3EX%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;800&family=Noto+Serif+TC:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top" id="top"></header>
+
+<section class="cover" id="cover"><div class="cover-in">
+  <div>
+    <p class="crumb">國內外競賽 / 寒假–W16</p>
+    <h1><span class="ln"><span>作品做好了，</span></span><span class="ln"><span><em>送去世界</em></span></span><span class="ln"><span>被看見。</span></span></h1>
+    <p class="lead"><b>規定投件</b>共 13 項：6 項重要國際競賽，加上全部 7 項國內競賽（含重要的全國實務專題）。<b>自由投件</b>共 10 項，作品適合就投。每項都以<b>系內提交日</b>為準，比官方截止提早，照著這頁一項一項完成。</p>
+    <div class="btns"><a class="btn red" href="#due">看系內提交日 →</a><a class="btn" href="#desk">報名工作台</a><a class="btn" href="#budget">經費試算</a><a class="btn" href="#must">重要 7 項</a><a class="btn" href="#how">報名流程</a><a class="btn" href="#plan">週次計畫</a></div>
+    <div class="count" id="count"></div>
+  </div>
+  <div class="tilt"><div class="awards" id="wall" aria-label="7 項重要競賽"></div><div class="seal" id="seal" aria-hidden="true"></div></div>
+</div></section>
+<section class="logos" aria-label="全部競賽"><h2>23 個舞台，依系內提交日排好了</h2><div id="logos"></div></section>
+<div class="record"><div class="record-in" id="record"></div></div>
+<nav class="secnav" id="secnav" aria-label="本頁區塊"></nav>
+
+<main id="main">
+<section class="sec" id="due" data-t="系內提交" data-en="Due Dates">
+  <h2>系內提交日：什麼時候要送出</h2>
+  <div class="next3" id="next3"></div>
+  <h3>一整年的提交月曆</h3>
+  <div class="cal" id="cal"></div>
+  <h3>全部 23 項</h3>
+  <div class="chips" id="dueF" role="group" aria-label="篩選系內提交日"><button type="button" data-f="all">全部</button><button type="button" data-f="soon">還沒到期</button><button type="button" data-f="rule">規定投件</button><button type="button" data-f="own">自由投件</button><button type="button" data-f="free">免報名費</button><button type="button" data-f="paid">需付費</button><button type="button" data-f="dom">國內</button><button type="button" data-f="int">國際</button></div>
+  <div class="dues" id="dueList"></div>
+  <p class="fine">紅色大字是系內提交日，依日期由早到晚排列；「官方截止」是主辦單位一般報名的最後一天。標「推估」的日期依往年推算，報名前請再看一次官網。</p>
+</section>
+
+<section class="sec" id="must" data-t="重要 7 項" data-en="Key Seven">
+  <h2>重要 7 項競賽一覽：6 項國際加全國實務專題</h2>
+  <div class="how"><b>怎麼查：</b>依系內提交日由早到晚排列，最上面的最急。紅色大字是系內提交日，下方小字是官方截止日。搜尋框可以輸入競賽、作品類型或月份，例如「海報」「4 月」「寄實體」。</div>
+  <div class="search"><input type="search" id="q" placeholder="搜尋：競賽名稱、作品類型、月份…" aria-label="搜尋競賽"><span class="mono" id="qn" role="status"></span></div>
+  <div class="tbl must"><table><thead><tr><th>#</th><th>競賽</th><th>系內提交</th><th>各階段費用</th><th>要交什麼・適合作品</th></tr></thead><tbody id="mustBody"></tbody></table></div>
+  <p class="fine">一個類別算一件、付一份報名費。標「推估」的日期依往年推算，查核日 <span id="checked"></span>；報名前請再看一次官網。</p>
+</section>
+
+<section class="sec" id="how" data-t="報名流程" data-en="How to Enter">
+  <h2>怎麼報名：每項競賽一步一步來</h2>
+  <div class="how"><b>怎麼用：</b>選一項競賽，照編號往下做，完成後到工作台打勾。送出和付款之前，都先請老師看過。</div>
+  <div class="ready"><p class="mono kick">每項競賽都用得到，先準備好</p><ul>
+    <li><b>英文姓名：</b>與護照一致，組員和老師都要核對</li><li><b>學校英文名稱：</b><span id="schoolEn"></span></li><li><b>英文在學證明：</b>學生組多半需要上傳</li>
+    <li><b>作品照片：</b>同一套照片，再依各競賽尺寸輸出</li><li><b>中英文說明：</b>先在本頁寫好，再依字數調整</li><li><b>信箱與信用卡：</b>信箱要能用到畢業後，付款人先說好</li></ul></div>
+  <div class="picker" id="howPick" role="group" aria-label="選擇競賽"></div>
+  <div class="hw" id="howBox" aria-live="polite"></div>
+</section>
+
+<section class="sec" id="desk" data-t="報名工作台" data-en="Entry Desk">
+  <h2>報名工作台：一項一項準備、一項一項送出</h2>
+  <div class="steps3"><div><b>1</b><span><strong>選競賽</strong>用上方分頁切換</span></div><div><b>2</b><span><strong>填類別與件數</strong>報名費會自動計算</span></div><div><b>3</b><span><strong>照清單打勾</strong>進度會列進下方總表</span></div></div>
+  <div class="tool desk"><div class="tabs" id="tabs" role="group" aria-label="選擇競賽"></div><div class="pane" id="pane"></div>
+    <div class="foot"><span class="saved" data-saved>資料只存在這台裝置的瀏覽器</span><label>匯率 1 歐元＝<input type="number" min="0" step="0.1" data-rate="EUR" aria-label="歐元匯率"></label><label>1 美元＝<input type="number" min="0" step="0.1" data-rate="USD" aria-label="美元匯率"></label><div class="r"><button class="btn sm" id="copyAll" type="button">複製總表</button><button class="btn sm" id="csv" type="button">下載 CSV</button><button class="btn sm red" id="ics" type="button">行事曆 .ics</button></div></div></div>
+  <h3>本組報名總表</h3>
+  <div class="tbl ov"><table><thead><tr><th>競賽</th><th>系內提交</th><th>件數</th><th>準備進度</th><th>報名費（約）</th></tr></thead><tbody id="ovBody"></tbody><tfoot id="ovFoot"></tfoot></table></div>
+</section>
+
+<section class="sec" id="budget" data-t="經費試算" data-en="Budget">
+  <h2>經費試算：全組報幾件、要準備多少錢</h2>
+  <p class="lead">按 ＋／− 調整件數，合計立即更新。<b>件數和工作台共用同一份資料</b>；要分類別填寫，點競賽名稱回到工作台。</p>
+  <div class="tool bud"><div id="bud"></div><div class="sum" id="budSum" role="status"></div><p class="fine">費用依系內提交日所在的報名階段計算，匯率可調：1 歐元＝<input type="number" min="0" step="0.1" data-rate="EUR" aria-label="歐元匯率"> 1 美元＝<input type="number" min="0" step="0.1" data-rate="USD" aria-label="美元匯率"></p></div>
+  <div class="tips"><h3>付款前先看這四點</h3><ul><li><b>先確認件數：</b>和老師說好報哪些類別再刷卡。</li><li><b>收據留檔：</b>檔名用「競賽_組名_日期」，日後好找。</li><li><b>得獎後可能另有費用：</b>有些獎項會收得獎套裝或評審費，報名前先看規則。</li><li><b>運費也要算：</b>蕭蒙和紅點實體類需要國際快遞。</li></ul></div>
+</section>
+
+<section class="sec" id="time" data-t="時程圖" data-en="Timeline">
+  <h2>時程圖：早鳥、一般、延遲一次看</h2>
+  <div class="how"><b>怎麼看：</b>橫條是報名區間，<b class="r">紅旗是系內提交日</b>，金旗是官方截止。灰底是本學期，橘線是新一代設計展，紅線是今天。滑過、點按或用 Tab 鍵移動，可以看日期與費用。</div>
+  <div class="legend"><span><i class="k-early"></i>早鳥</span><span><i class="k-reg"></i>一般</span><span><i class="k-late"></i>延遲／最終</span><span><i class="k-goal"></i>系內提交</span><span><i class="k-goal g"></i>官方截止</span><span><i class="k-step"></i>審查流程</span><span><i class="k-ship"></i>實體寄達</span><span><i class="k-res"></i>公布結果</span><span class="blue">■ 國內</span><span>■ 國際</span></div>
+  <div class="gantt" id="gantt"></div><p class="gtip" id="gtip" role="status"></p>
+  <h3>所有時間點</h3>
+  <div class="chips" id="evF" role="group" aria-label="篩選時間點"><button type="button" data-f="all">全部</button><button type="button" data-f="soon">還沒過的</button><button type="button" data-f="dl">只看官方截止</button><button type="button" data-f="dom">國內</button><button type="button" data-f="int">國際</button></div>
+  <div class="tbl evt"><table><thead><tr><th>日期</th><th>週次</th><th>競賽</th><th>項目</th><th>每件費用</th><th>倒數</th><th>來源</th></tr></thead><tbody id="evBody"></tbody></table></div>
+</section>
+
+<section class="sec" id="int" data-t="國際競賽" data-en="International">
+  <h2>國際競賽：6 項詳細說明</h2><div class="grid g3" id="cards-six"></div>
+  <h3>作品適合報哪個類別？</h3>
+  <div class="tbl"><table><thead><tr><th>你的作品</th><th>最適合</th><th>也可以</th></tr></thead><tbody><tr><td>品牌、包裝、書籍、系列設計</td><td>紅點、CA</td><td>ADC、ISARCH</td></tr><tr><td>字體與文字編排</td><td>TDC</td><td>紅點</td></tr><tr><td>整合推廣、影片、互動</td><td>ADC Young Ones</td><td>紅點、CA</td></tr><tr><td>海報</td><td>蕭蒙（依主題另做）</td><td>紅點、TDC</td></tr><tr><td>社會議題、永續、地方創生</td><td>ISARCH</td><td>ADC</td></tr></tbody></table></div>
+</section>
+<section class="sec" id="opt" data-t="加碼國際" data-en="More Stages"><h2>加碼國際競賽：多投一個，多一次被看見</h2><p class="lead">紅點的照片與英文說明完成後，再投其他獎項不必從頭準備。這 10 項都是自由投件，依作品類型挑選。iF 學生獎系內 2/2 就要提交，是全部競賽中最早的，而且免報名費。部分競賽名列教育部<a href="https://www.moe-idc.org/" target="_blank" rel="noopener">設計戰國策</a>。</p><div class="grid g3" id="cards-more"></div></section>
+
+<section class="sec" id="plan" data-t="週次計畫" data-en="Week by Week">
+  <h2>週次報名計畫：每週要送什麼</h2>
+  <div class="how"><b>怎麼看：</b>提交日的前兩週選圖、寫英文，前一週給老師檢查，提交日送出。<b class="r">紅底是系內提交日</b>，左側紅線標示本週。</div>
+  <div class="chips" id="planF" role="group" aria-label="篩選週次"><button type="button" data-f="all">全部</button><button type="button" data-f="int">只看國際</button><button type="button" data-f="dom">只看國內</button><button type="button" data-f="soon">從本週開始</button></div>
+  <div id="planList"></div>
+</section>
+
+<section class="sec" id="dom" data-t="國內競賽" data-en="Domestic"><h2>國內競賽：一套作品，多拿幾座獎</h2><p class="lead">國內 7 項都是規定投件，而且多數免報名費。照片和說明沿用同一套，把系內提交日排進週次就能依序送出。</p><div class="grid g2" id="cards-dom"></div>
+  <div class="note"><b>開學前後：</b>實務專題 2/19 交系上（全國 2/26 截止），報告書要在寒假寫完；接著是放視大賞、金點新秀與 A+ 文資。<br><b>學期末之後：</b>TISDC 與台北設計獎系內 6/29 提交，金星獎系內 7/17 提交（推估），先說好畢業後由誰負責。</div></section>
+
+<section class="sec" id="text" data-t="中英文說明" data-en="Description Kit">
+  <h2>中英文作品說明</h2><div class="how"><b>怎麼用：</b>寫好長短不同的版本，報名時直接複製。中文計字數，英文計字元（含空格）。</div>
+  <div class="tool" id="kit"><div class="tool-h"><b>我們的作品說明</b><span class="saved" data-saved></span><div class="r"><button class="btn sm" id="kitCopy" type="button">全部複製</button><button class="btn sm" id="print" type="button">列印</button></div></div>
+    <div class="grid g2"><label class="field"><span>作品名稱（中）</span><input id="kit-tz" data-k="tz"></label><label class="field"><span>作品名稱（英）</span><input id="kit-te" data-k="te"></label></div>
+    <label class="field"><span>一句話介紹（中）<b class="cnt" data-max="30"></b></span><input id="kit-one" data-k="one" placeholder="作品為誰解決什麼問題"></label>
+    <label class="field"><span>短版設計說明（中，金點新秀）<b class="cnt" data-max="100"></b></span><textarea id="kit-zh" data-k="zh" placeholder="問題、策略、設計、成果"></textarea></label>
+    <label class="field"><span>Short description（英）<b class="cnt" data-max="80"></b></span><textarea id="kit-en" data-k="en" data-en></textarea></label>
+    <label class="field"><span>Full description（英，紅點等）<b class="cnt" data-max="1200"></b></span><textarea id="kit-full" class="tall" data-k="full" data-en placeholder="Challenge, idea, design, outcome"></textarea></label></div>
+</section>
+
+<section class="sec" id="log" data-t="寄件紀錄" data-en="Entry Log">
+  <h2>競賽寄件紀錄</h2><div class="how"><b>怎麼用：</b>每報一項就新增一筆，狀態有變再更新。交作業時按「複製全部」貼給老師。</div>
+  <div class="tool"><div class="tool-h"><b>寄件紀錄</b><span class="mono" id="logN"></span><div class="r"><button class="btn sm red" id="logAdd" type="button">＋ 新增一筆</button><button class="btn sm" id="logCopy" type="button">複製全部</button></div></div>
+  <div class="tbl log"><table><thead><tr><th>競賽</th><th>作品／類別</th><th>日期</th><th>狀態</th><th>備註</th><th></th></tr></thead><tbody id="logBody"></tbody></table></div></div>
+</section>
+</main>
+<footer id="bottom"></footer>
+<dialog id="copyBox"><p><b>請手動複製</b></p><textarea readonly></textarea><form method="dialog"><button class="btn sm">關閉</button></form></dialog>
+<script src="js/config.js"></script>
+<script src="js/contests.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
