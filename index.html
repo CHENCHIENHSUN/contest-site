@@ -10,7 +10,7 @@
 <script>
 /* 自動換成最新版：瀏覽器可能暫存舊頁面約 10 分鐘，這裡比對 version.txt，不同就載入新版。 */
 (function () {
-  var V = '20261231070250', q = new URLSearchParams(location.search);
+  var V = '20261231070914', q = new URLSearchParams(location.search);
   if (window.claude || !/^http/.test(location.protocol)) return;
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : V; }).then(function (t) {
     t = t.trim();
@@ -19,7 +19,7 @@
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;800&family=Noto+Serif+TC:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261231070250">
+<link rel="stylesheet" href="css/style.css?v=20261231070914">
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
@@ -132,8 +132,8 @@
 </main>
 <footer id="bottom"></footer>
 <dialog id="copyBox"><p><b>請手動複製</b></p><textarea readonly></textarea><form method="dialog"><button class="btn sm">關閉</button></form></dialog>
-<script src="js/config.js?v=20261231070250"></script>
-<script src="js/contests.js?v=20261231070250"></script>
-<script src="js/app.js?v=20261231070250"></script>
+<script src="js/config.js?v=20261231070914"></script>
+<script src="js/contests.js?v=20261231070914"></script>
+<script src="js/app.js?v=20261231070914"></script>
 </body>
 </html>
