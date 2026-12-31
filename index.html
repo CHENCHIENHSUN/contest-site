@@ -7,8 +7,19 @@
 <meta name="claude:search" content="畢業製作學生用的設計競賽報名網站，列出國內外 23 項競賽，依系內提交日排序。可以查提交日、照步驟報名、勾準備清單、試算報名費，並看時程圖與週次計畫。黑底封面配襯線大標、紅色與金色點綴。">
 <meta name="description" content="國內外設計競賽的截止日、報名流程、經費試算、時程圖、週次計畫與寄件紀錄。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23A8262C'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' fill='white' text-anchor='middle'%3EX%3C/text%3E%3C/svg%3E">
+<script>
+/* 自動換成最新版：瀏覽器可能暫存舊頁面約 10 分鐘，這裡比對 version.txt，不同就載入新版。 */
+(function () {
+  var V = '20261231063626', q = new URLSearchParams(location.search);
+  if (window.claude || !/^http/.test(location.protocol)) return;
+  fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : V; }).then(function (t) {
+    t = t.trim();
+    if (/^\d+$/.test(t) && t !== V && q.get('v') !== t) { q.set('v', t); location.replace(location.pathname + '?' + q + location.hash); }
+  }).catch(function () {});
+})();
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;800&family=Noto+Serif+TC:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261231063626">
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
@@ -120,8 +131,8 @@
 </main>
 <footer id="bottom"></footer>
 <dialog id="copyBox"><p><b>請手動複製</b></p><textarea readonly></textarea><form method="dialog"><button class="btn sm">關閉</button></form></dialog>
-<script src="js/config.js"></script>
-<script src="js/contests.js"></script>
-<script src="js/app.js"></script>
+<script src="js/config.js?v=20261231063626"></script>
+<script src="js/contests.js?v=20261231063626"></script>
+<script src="js/app.js?v=20261231063626"></script>
 </body>
 </html>
