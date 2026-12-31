@@ -194,3 +194,4 @@ dialog{border:0;padding:22px;width:min(560px,92vw)}dialog textarea{width:100%;he
 .logos .rg>header strong small{display:inline;margin-top:0;font-size:15px}.logos>#logos{align-items:stretch}
 @media(min-width:1000px){.logos .must-in .lw{grid-template-columns:repeat(5,1fr)}.logos .free-in .lw{grid-template-columns:repeat(4,1fr)}.logos .lw{gap:14px 10px;padding:18px 16px}}
 @media(min-width:641px){.pw li{grid-template-columns:84px 54px 176px 1fr}}
+.aw:first-child small{font:500 15px/1.6 var(--sans);letter-spacing:.02em;color:#d8d3c8}
