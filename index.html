@@ -10,7 +10,7 @@
 <script>
 /* 自動換成最新版：瀏覽器可能暫存舊頁面約 10 分鐘，這裡比對 version.txt，不同就載入新版。 */
 (function () {
-  var V = '20261231071428', q = new URLSearchParams(location.search);
+  var V = '20261231071726', q = new URLSearchParams(location.search);
   if (window.claude || !/^http/.test(location.protocol)) return;
   fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : V; }).then(function (t) {
     t = t.trim();
@@ -19,7 +19,7 @@
 })();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;800&family=Noto+Serif+TC:wght@700;900&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261231071428">
+<link rel="stylesheet" href="css/style.css?v=20261231071726">
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
@@ -90,7 +90,7 @@
 <section class="sec" id="time" data-t="時程圖" data-en="Timeline">
   <h2>時程圖：早鳥、一般、延遲一次看</h2>
   <div class="how"><b>怎麼看：</b>橫條是報名區間，<b class="r">紅旗是系內提交日</b>，金旗是官方截止。灰底是本學期，橘線是新一代設計展，紅線是今天。滑過、點按或用 Tab 鍵移動，可以看日期與費用。</div>
-  <div class="legend"><span><i class="k-early"></i>早鳥</span><span><i class="k-reg"></i>一般</span><span><i class="k-late"></i>延遲／最終</span><span><i class="k-goal"></i>系內提交</span><span><i class="k-goal g"></i>官方截止</span><span><i class="k-step"></i>審查流程</span><span><i class="k-ship"></i>實體寄達</span><span><i class="k-res"></i>公布結果</span><span class="blue">■ 國內</span><span>■ 國際</span></div>
+  <div class="legend"><span><i class="k-early"></i>早鳥</span><span><i class="k-reg"></i>一般</span><span><i class="k-late"></i>延遲／最終</span><span><i class="k-goal"></i>系內提交</span><span><i class="k-goal g"></i>官方截止</span><span><i class="k-step"></i>審查流程</span><span><i class="k-ship"></i>實體寄達</span><span><i class="k-res"></i>公布結果</span><span>橫條顏色＝各獎項 logo 主色</span></div>
   <div class="gantt" id="gantt"></div><p class="gtip" id="gtip" role="status"></p>
   <h3>所有時間點</h3>
   <div class="chips" id="evF" role="group" aria-label="篩選時間點"><button type="button" data-f="all">全部</button><button type="button" data-f="soon">還沒過的</button><button type="button" data-f="dl">只看官方截止</button><button type="button" data-f="dom">國內</button><button type="button" data-f="int">國際</button></div>
@@ -132,8 +132,8 @@
 </main>
 <footer id="bottom"></footer>
 <dialog id="copyBox"><p><b>請手動複製</b></p><textarea readonly></textarea><form method="dialog"><button class="btn sm">關閉</button></form></dialog>
-<script src="js/config.js?v=20261231071428"></script>
-<script src="js/contests.js?v=20261231071428"></script>
-<script src="js/app.js?v=20261231071428"></script>
+<script src="js/config.js?v=20261231071726"></script>
+<script src="js/contests.js?v=20261231071726"></script>
+<script src="js/app.js?v=20261231071726"></script>
 </body>
 </html>

@@ -182,7 +182,7 @@ dialog{border:0;padding:22px;width:min(560px,92vw)}dialog textarea{width:100%;he
 .lg{--u:46px;grid-template:minmax(0,1fr)/minmax(0,1fr)}.lg img{width:calc(var(--u)*var(--s));height:calc(var(--u)/var(--s));max-width:100%;max-height:100%;margin:auto}
 .lw .lg{--u:50px}.dr>.lg{--u:46px}.must td .lg{--u:42px}.bc>.lg{--u:34px}.dk-h>.lg{--u:66px}.hw-h .lg{--u:68px}.card .band .lg{--u:104px}.n3 .lg{--u:84px}
 /* 封面卡片：整張白底，logo 與文字同一個平面 */
-.awards{display:grid;grid-template-columns:1fr 1fr;gap:14px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease)}
+.awards{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 .aw{display:flex;flex-direction:column;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 22px 36px -22px #000;transition:transform .3s var(--ease),box-shadow .3s}.aw:hover{transform:translateY(-5px);box-shadow:0 0 0 3px var(--gold2),0 26px 40px -20px #000}.aw.past{opacity:.5}
 .aw-n{display:flex;justify-content:space-between;align-items:center;padding:4px 16px;font-size:14px;line-height:1.7}.aw-n.must-in{background:var(--mu);color:#fff}.aw-n.free-in{background:var(--frb);color:var(--fr)}.aw-n b{font-weight:800;letter-spacing:.06em}.aw-n i{font-style:normal;font-weight:500}
 .aw .lg{--u:84px;height:128px;padding:16px 20px;box-shadow:none}
@@ -193,3 +193,12 @@ dialog{border:0;padding:22px;width:min(560px,92vw)}dialog textarea{width:100%;he
 @media(max-width:640px){.awards{gap:10px}.aw-n{padding:4px 10px;font-size:13px}.aw .lg{--u:66px;height:100px;padding:12px}.aw-f{margin:0 10px;padding:10px 0 12px;gap:6px;flex-wrap:wrap}.aw-f b{font-size:18px}.aw-f small{font-size:11px;letter-spacing:0}.aw-d{font-size:30px}.aw:first-child{grid-template-columns:96px minmax(0,1fr)}.aw:first-child .lg{height:auto;padding:10px}.aw:first-child .aw-f b{font-size:22px}.aw:first-child .aw-f small{font-size:13.5px}.aw:first-child .aw-d{font-size:36px;text-align:left}.aw:first-child .aw-d i{display:inline;margin-right:8px;font-size:12px}.n3 .lg{--u:62px}.foot-c .seal{display:none}}
 @media(min-width:641px){.aw:first-child{grid-template-columns:132px minmax(0,1fr)}.aw:first-child .aw-f small{font-size:14px;white-space:nowrap}.aw:first-child .lg{padding:12px 16px}}
 @media(max-width:640px){.aw-f{flex-direction:column;align-items:flex-start;justify-content:flex-start}.aw-d{text-align:left;margin-top:auto}.aw-d i{display:inline;margin-right:7px;vertical-align:4px}.aw:first-child .aw-f{align-items:flex-start}}
+
+/* 配色跟著 logo 主色走；規定／自由的深藍、綠色標籤不變 */
+.aw-n{background:var(--c);color:var(--ct);padding:7px 14px}.aw-n .rt,.rb .rt,.n3 .rt{border-color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.14)}.aw-n .rt.free-in,.rb .rt.free-in,.n3 .rt.free-in{border-color:var(--fr)}.aw-n i{font-weight:700}
+.aw-f{margin:0;padding:12px 16px 14px;border-top:0;background:color-mix(in srgb,var(--c) 9%,#fff)}.aw-d{color:var(--cd)}.aw:hover{box-shadow:0 0 0 3px var(--c),0 26px 40px -20px #000}
+.n3,.n3:first-child{background:var(--c);color:var(--ct)}
+.rb{background:var(--c);padding:9px 24px}.card .band .no{background:none;color:var(--cd);font-weight:700}.card.card span.due,.dk-h span.due,.hw-h span.due{color:var(--cd);border-color:var(--c)}.card .gl{border-left-color:var(--c)}
+.rg .dr{border-left:8px solid var(--c)}.bc{box-shadow:inset 5px 0 var(--cc,transparent)}.dk-h{border-top:8px solid var(--c);padding-top:18px}.hw{border-top-width:10px}
+.gantt .g-row[style]{--ink:#1a1a1a}.gantt .g-row[style]>b{color:var(--ink)}.g-bar{color:var(--ct);border-color:var(--cd)}
+@media(max-width:640px){.aw-f{margin:0;padding:10px 10px 12px}.aw-n{padding:6px 8px;font-size:12.5px}.aw-n .rt{font-size:12.5px;padding:0 6px}}
