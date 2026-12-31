@@ -173,3 +173,4 @@ dialog{border:0;padding:22px;width:min(560px,92vw)}dialog textarea{width:100%;he
 @media(min-width:900px){.cover-in{align-items:start}.aw .lg{height:92px}.aw{padding:16px 20px}.aw .lg{margin-top:-16px}}
 @media(max-width:640px){.aw:first-child .lg{justify-items:start}.aw:first-child .lg.txt b{font-size:32px}}
 .lg.txt b{word-break:keep-all}.n3 .lg.txt b{white-space:normal}.bc>.lg.txt b{font-size:16px}.dr>.lg.txt b,.must td .lg.txt b{font-size:18px}
+.cover .cover-in p.sub{font:700 clamp(22px,2.8vw,36px)/1.5 var(--serif);color:var(--gold2);letter-spacing:.06em;margin:0 0 26px}
